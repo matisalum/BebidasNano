@@ -1,0 +1,1264 @@
+<!DOCTYPE html>
+<html lang="es" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Bebidas Nano | Previas, Combos y Bebidas Heladas</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Plus Jakarta Sans & Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            display: ['Plus Jakarta Sans', 'Inter', 'sans-serif'],
+          },
+          colors: {
+            brand: {
+              outer: '#090A0D',
+              bg: '#0F1115',
+              card: '#181B22',
+              cardHover: '#1F232C',
+              border: '#262A35',
+              amber: '#F59E0B',
+              amberHover: '#D97706',
+            }
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+
+    body {
+      background-color: #090A0D;
+      color: #F8FAFC;
+      -webkit-tap-highlight-color: transparent;
+      overscroll-behavior-y: none;
+    }
+
+    @keyframes slideUp {
+      from { transform: translateY(100%); }
+      to { transform: translateY(0); }
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+    @keyframes popBadge {
+      0% { transform: scale(0.75); }
+      60% { transform: scale(1.18); }
+      100% { transform: scale(1); }
+    }
+    .animate-slide-up {
+      animation: slideUp 0.3s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+    .animate-fade-in {
+      animation: fadeIn 0.22s ease-out forwards;
+    }
+    .animate-pop {
+      animation: popBadge 0.25s ease-out forwards;
+    }
+
+    .custom-scroll::-webkit-scrollbar {
+      width: 4px;
+    }
+    .custom-scroll::-webkit-scrollbar-track {
+      background: #181B22;
+    }
+    .custom-scroll::-webkit-scrollbar-thumb {
+      background: #2E3340;
+      border-radius: 9999px;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex justify-center items-start sm:py-6 selection:bg-amber-500 selection:text-black">
+
+  <!-- CONTENEDOR MOBILE-FIRST APP SHELL (max 480px en desktop, 100% en celular) -->
+  <div id="app-shell" class="relative w-full max-w-[480px] mx-auto min-h-screen sm:min-h-[860px] sm:max-h-[92vh] sm:rounded-[2rem] bg-[#0F1115] sm:border sm:border-[#262A35] sm:shadow-[0_25px_80px_-15px_rgba(0,0,0,0.95)] flex flex-col overflow-x-clip">
+
+    <!-- HEADER STICKY COMPACTO -->
+    <header class="sticky top-0 z-30 bg-[#0F1115]/95 backdrop-blur-md border-b border-[#262A35] px-4 pt-3.5 pb-3 sm:rounded-t-[2rem]">
+      <div class="flex items-center justify-between gap-2 mb-2.5">
+        <div class="flex items-center gap-2.5">
+          <!-- Logo estilizado con ícono de copa y hielo -->
+          <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-amber-400 via-amber-500 to-amber-600 flex items-center justify-center shadow-lg shadow-amber-500/20 shrink-0 relative">
+            <i data-lucide="martini" class="w-5 h-5 text-black stroke-[2.4]"></i>
+            <span class="absolute -bottom-1 -right-1 w-4 h-4 rounded-md bg-[#0F1115] border border-amber-500/40 flex items-center justify-center">
+              <i data-lucide="snowflake" class="w-2.5 h-2.5 text-sky-400"></i>
+            </span>
+          </div>
+          <div>
+            <div class="flex items-center gap-1.5">
+              <h1 id="header-store-name" class="font-display text-base font-extrabold tracking-tight text-[#F8FAFC] leading-none">Bebidas Nano</h1>
+              <span class="text-[10px] font-bold px-1.5 py-0.5 rounded bg-red-500/15 text-red-400 border border-red-500/30">+18</span>
+            </div>
+            <div class="flex items-center gap-1.5 mt-1">
+              <span class="relative flex h-2 w-2">
+                <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
+                <span class="relative inline-flex rounded-full h-2 w-2 bg-emerald-500"></span>
+              </span>
+              <span class="text-[11px] font-medium text-emerald-400">Abierto • Pedidos por WhatsApp</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Botón Carrito en Header -->
+        <button onclick="openCartModal()" aria-label="Abrir carrito" class="relative p-2.5 rounded-xl bg-[#181B22] border border-[#262A35] hover:border-amber-500/50 active:scale-95 transition">
+          <i data-lucide="shopping-bag" class="w-5 h-5 text-amber-400"></i>
+          <span id="header-badge" class="hidden absolute -top-1.5 -right-1.5 min-w-[20px] h-5 px-1 rounded-full bg-amber-500 text-black text-[11px] font-extrabold flex items-center justify-center shadow">0</span>
+        </button>
+      </div>
+
+      <!-- Subtítulo y Horario -->
+      <div class="flex items-center justify-between text-[11px] text-[#94A3B8] mb-2.5">
+        <span id="header-subtitle">Previas, combos y bebidas heladas</span>
+        <span id="header-schedule" class="text-amber-400/90 font-medium">Vie y Sáb 20:00 a 04:00 hs</span>
+      </div>
+
+      <!-- Barra de Búsqueda en Tiempo Real -->
+      <div class="relative mb-3">
+        <i data-lucide="search" class="w-4 h-4 text-[#94A3B8] absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none"></i>
+        <input
+          id="search-input"
+          type="text"
+          placeholder="Buscar Skyy, Fernet, Speed, Chandon, Smirnoff..."
+          oninput="handleSearch(this.value)"
+          class="w-full bg-[#181B22] text-sm text-[#F8FAFC] placeholder-[#94A3B8]/60 pl-10 pr-9 py-2.5 rounded-xl border border-[#262A35] focus:outline-none focus:border-amber-500 transition"
+        />
+        <button id="clear-search-btn" onclick="clearSearch()" aria-label="Limpiar búsqueda" class="hidden absolute right-2.5 top-1/2 -translate-y-1/2 p-1 text-[#94A3B8] hover:text-white">
+          <i data-lucide="x" class="w-4 h-4"></i>
+        </button>
+      </div>
+
+      <!-- Pestañas Táctiles de Categorías -->
+      <nav id="categories-nav" class="grid grid-cols-3 gap-2">
+        <!-- Renderizado dinámico por JS -->
+      </nav>
+    </header>
+
+    <!-- CONTENIDO PRINCIPAL / CATÁLOGO -->
+    <main class="flex-1 px-4 pt-3.5 pb-28">
+      <!-- Banner Promo Envío Gratis -->
+      <div class="mb-4 p-3 rounded-2xl bg-gradient-to-r from-amber-500/15 via-[#181B22] to-[#181B22] border border-amber-500/25 flex items-center justify-between gap-3">
+        <div class="flex items-center gap-2.5">
+          <div class="w-9 h-9 rounded-xl bg-amber-500/20 flex items-center justify-center text-amber-400 shrink-0">
+            <i data-lucide="truck" class="w-5 h-5"></i>
+          </div>
+          <div>
+            <p id="banner-free-shipping" class="text-xs font-bold text-[#F8FAFC]">Envío GRATIS desde $ 35.000</p>
+            <p class="text-[11px] text-[#94A3B8]">Bebidas heladas listas para la previa</p>
+          </div>
+        </div>
+        <span class="text-[10px] font-extrabold text-amber-400 bg-amber-500/10 px-2.5 py-1 rounded-lg border border-amber-500/20 shrink-0">PROMO</span>
+      </div>
+
+      <!-- Encabezado de Sección + Contador -->
+      <div class="flex items-center justify-between mb-3">
+        <h2 id="section-title" class="text-xs font-extrabold text-[#94A3B8] tracking-wider uppercase">Todos los productos</h2>
+        <span id="products-count" class="text-xs text-[#94A3B8] font-medium">21 ítems</span>
+      </div>
+
+      <!-- Grid de Productos (2 columnas en móvil) -->
+      <div id="products-grid" class="grid grid-cols-2 gap-3">
+        <!-- Tarjetas generadas dinámicamente -->
+      </div>
+
+      <!-- Estado Vacío de Búsqueda -->
+      <div id="empty-state" class="hidden py-14 text-center">
+        <div class="w-14 h-14 rounded-2xl bg-[#181B22] border border-[#262A35] flex items-center justify-center mx-auto mb-3 text-[#94A3B8]">
+          <i data-lucide="search-x" class="w-7 h-7"></i>
+        </div>
+        <p class="text-sm font-semibold text-[#F8FAFC]">No encontramos esa bebida</p>
+        <p class="text-xs text-[#94A3B8] mt-1">Probá buscando otro combo o producto</p>
+        <button onclick="resetFilters()" class="mt-4 px-4 py-2 rounded-xl bg-amber-500 text-black text-xs font-bold active:scale-95 transition">
+          Ver catálogo completo
+        </button>
+      </div>
+    </main>
+
+    <!-- TOAST DE NOTIFICACIÓN -->
+    <div id="toast-container" class="fixed bottom-24 left-1/2 -translate-x-1/2 z-40 pointer-events-none w-full max-w-[440px] px-4 flex flex-col items-center gap-2"></div>
+
+    <!-- BARRA FLOTANTE INFERIOR DE CARRITO -->
+    <div id="sticky-cart-bar" class="hidden fixed bottom-0 left-1/2 -translate-x-1/2 w-full max-w-[480px] z-30 p-3.5 bg-gradient-to-t from-[#0F1115] via-[#0F1115]/95 to-transparent sm:rounded-b-[2rem]">
+      <button onclick="openCartModal()" class="w-full bg-amber-500 hover:bg-amber-600 active:scale-[0.98] transition-all text-black rounded-2xl p-3.5 shadow-[0_10px_30px_rgba(245,158,11,0.35)] flex items-center justify-between">
+        <div class="flex items-center gap-3">
+          <span id="bar-item-count" class="w-7 h-7 rounded-lg bg-black/15 font-extrabold text-sm flex items-center justify-center">0</span>
+          <div class="text-left">
+            <p class="text-[11px] font-bold uppercase tracking-wider opacity-80 leading-none">Subtotal pedido</p>
+            <p id="bar-total-price" class="text-base font-extrabold leading-tight mt-0.5">$ 0</p>
+          </div>
+        </div>
+        <div class="flex items-center gap-1.5 font-extrabold text-sm bg-black text-amber-400 px-3.5 py-2 rounded-xl">
+          <span>Ver carrito</span>
+          <i data-lucide="chevron-right" class="w-4 h-4"></i>
+        </div>
+      </button>
+    </div>
+
+    <!-- MODAL BOTTOM SHEET: CARRITO Y CHECKOUT -->
+    <div id="cart-modal" class="hidden fixed inset-0 z-50 flex items-end justify-center bg-black/80 backdrop-blur-sm animate-fade-in">
+      <div onclick="closeCartModal()" class="absolute inset-0"></div>
+
+      <div class="relative w-full max-w-[480px] max-h-[92vh] bg-[#14171E] border-t border-[#262A35] rounded-t-[1.75rem] flex flex-col shadow-2xl animate-slide-up overflow-hidden">
+        
+        <!-- Header del Modal -->
+        <div class="px-4 pt-3 pb-3 border-b border-[#262A35] bg-[#181B22]">
+          <div class="w-10 h-1 bg-gray-600 rounded-full mx-auto mb-3"></div>
+          <div class="flex items-center justify-between">
+            <div class="flex items-center gap-2">
+              <i data-lucide="shopping-bag" class="w-5 h-5 text-amber-400"></i>
+              <h3 class="font-display text-base font-extrabold text-[#F8FAFC]">Tu Carrito</h3>
+            </div>
+            <div class="flex items-center gap-2">
+              <button onclick="askClearCart()" class="text-xs font-semibold text-red-400 hover:text-red-300 px-2.5 py-1.5 rounded-lg bg-red-500/10 border border-red-500/20 active:scale-95 transition">
+                Vaciar carrito
+              </button>
+              <button onclick="closeCartModal()" aria-label="Cerrar carrito" class="p-1.5 rounded-xl bg-[#222630] text-[#94A3B8] hover:text-white active:scale-95 transition">
+                <i data-lucide="x" class="w-5 h-5"></i>
+              </button>
+            </div>
+          </div>
+
+          <!-- Confirmación inline para vaciar carrito -->
+          <div id="confirm-clear-box" class="hidden mt-3 p-2.5 rounded-xl bg-red-500/15 border border-red-500/30 flex items-center justify-between gap-2">
+            <span class="text-xs text-red-200 font-medium">¿Vaciar todos los productos?</span>
+            <div class="flex items-center gap-1.5">
+              <button onclick="cancelClearCart()" class="px-2.5 py-1 rounded-lg bg-[#222630] text-xs font-semibold text-gray-300">No</button>
+              <button onclick="confirmClearCart()" class="px-2.5 py-1 rounded-lg bg-red-500 text-xs font-bold text-white">Sí, vaciar</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Cuerpo Scrolleable del Carrito -->
+        <div class="flex-1 overflow-y-auto custom-scroll p-4 space-y-4">
+          
+          <!-- Barra de Progreso hacia Envío Gratis -->
+          <div id="free-shipping-box" class="p-3 rounded-2xl bg-[#181B22] border border-[#262A35]">
+            <div class="flex items-center justify-between text-xs mb-1.5">
+              <span id="shipping-progress-text" class="font-semibold text-[#F8FAFC]">Te faltan $ 15.000 para envío gratis</span>
+              <span id="shipping-progress-pct" class="font-bold text-amber-400">50%</span>
+            </div>
+            <div class="w-full h-2 bg-[#0F1115] rounded-full overflow-hidden">
+              <div id="shipping-progress-bar" class="h-full bg-gradient-to-r from-amber-500 to-emerald-400 rounded-full transition-all duration-300" style="width: 50%"></div>
+            </div>
+          </div>
+
+          <!-- Lista Editable de Productos -->
+          <div id="cart-items-list" class="space-y-2.5"></div>
+
+          <!-- Selector de Entrega: Envío a Domicilio vs Retiro en Punto -->
+          <div class="space-y-2">
+            <label class="block text-xs font-bold uppercase tracking-wider text-[#94A3B8]">Modalidad de entrega</label>
+            <div class="grid grid-cols-2 gap-2.5">
+              <button type="button" id="btn-delivery" onclick="setDeliveryMethod('delivery')" class="p-3 rounded-2xl border text-left transition flex flex-col justify-between bg-amber-500/10 border-amber-500 text-[#F8FAFC]">
+                <div class="flex items-center justify-between mb-1">
+                  <i data-lucide="bike" class="w-4 h-4 text-amber-400"></i>
+                  <span id="delivery-badge-cost" class="text-[11px] font-bold text-amber-400">$ 2.500</span>
+                </div>
+                <span class="text-xs font-bold">Envío a domicilio</span>
+                <span class="text-[10px] text-[#94A3B8]">Delivery en la zona</span>
+              </button>
+
+              <button type="button" id="btn-pickup" onclick="setDeliveryMethod('pickup')" class="p-3 rounded-2xl border text-left transition flex flex-col justify-between bg-[#181B22] border-[#262A35] text-[#94A3B8]">
+                <div class="flex items-center justify-between mb-1">
+                  <i data-lucide="map-pin" class="w-4 h-4 text-[#94A3B8]"></i>
+                  <span class="text-[11px] font-bold text-emerald-400">SIN CARGO</span>
+                </div>
+                <span class="text-xs font-bold text-[#F8FAFC]">Retiro en punto de entrega</span>
+                <span class="text-[10px] text-[#94A3B8]">Coordinar por WhatsApp</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Datos del Cliente -->
+          <div class="space-y-3 bg-[#181B22] p-3.5 rounded-2xl border border-[#262A35]">
+            <p class="text-xs font-bold uppercase tracking-wider text-[#94A3B8]">Tus datos</p>
+            
+            <div>
+              <label class="block text-xs text-[#F8FAFC] mb-1">Nombre *</label>
+              <input id="input-name" type="text" oninput="updateLiveTicketPreview()" placeholder="Ej: Lucas Martínez" class="w-full bg-[#0F1115] text-sm text-[#F8FAFC] placeholder-[#94A3B8]/50 px-3.5 py-2.5 rounded-xl border border-[#262A35] focus:outline-none focus:border-amber-500" />
+            </div>
+
+            <div id="address-fields-group">
+              <label class="block text-xs text-[#F8FAFC] mb-1">Dirección / Barrio *</label>
+              <input id="input-address" type="text" oninput="updateLiveTicketPreview()" placeholder="Ej: Av. Principal 1234, Barrio Centro" class="w-full bg-[#0F1115] text-sm text-[#F8FAFC] placeholder-[#94A3B8]/50 px-3.5 py-2.5 rounded-xl border border-[#262A35] focus:outline-none focus:border-amber-500" />
+            </div>
+
+            <!-- Medio de Pago: Efectivo, Transferencia, Mercado Pago -->
+            <div>
+              <label class="block text-xs text-[#F8FAFC] mb-1.5">Medio de pago</label>
+              <div class="grid grid-cols-3 gap-2">
+                <button type="button" id="pay-efectivo" onclick="setPaymentMethod('Efectivo')" class="py-2.5 px-2 rounded-xl border border-amber-500 bg-amber-500/10 text-[11px] font-bold text-amber-400 flex flex-col items-center justify-center gap-1 transition">
+                  <i data-lucide="banknote" class="w-4 h-4"></i>
+                  <span>Efectivo</span>
+                </button>
+                <button type="button" id="pay-transferencia" onclick="setPaymentMethod('Transferencia')" class="py-2.5 px-2 rounded-xl border border-[#262A35] bg-[#0F1115] text-[11px] font-semibold text-[#94A3B8] flex flex-col items-center justify-center gap-1 transition">
+                  <i data-lucide="landmark" class="w-4 h-4"></i>
+                  <span>Transferencia</span>
+                </button>
+                <button type="button" id="pay-mp" onclick="setPaymentMethod('Mercado Pago')" class="py-2.5 px-2 rounded-xl border border-[#262A35] bg-[#0F1115] text-[11px] font-semibold text-[#94A3B8] flex flex-col items-center justify-center gap-1 transition">
+                  <i data-lucide="smartphone" class="w-4 h-4"></i>
+                  <span>Mercado Pago</span>
+                </button>
+              </div>
+            </div>
+
+            <!-- Notas Adicionales -->
+            <div>
+              <label class="block text-xs text-[#F8FAFC] mb-1">Notas adicionales (opcional)</label>
+              <input id="input-notes" type="text" oninput="updateLiveTicketPreview()" placeholder="Ej: Piso 2, timbre B / Sabor de Skyy: Maracuyá" class="w-full bg-[#0F1115] text-sm text-[#F8FAFC] placeholder-[#94A3B8]/50 px-3.5 py-2.5 rounded-xl border border-[#262A35] focus:outline-none focus:border-amber-500" />
+            </div>
+
+            <p id="form-error-msg" class="hidden text-xs font-semibold text-red-400 bg-red-500/10 border border-red-500/20 px-3 py-2 rounded-xl"></p>
+          </div>
+
+          <!-- Vista Previa Desplegable del Ticket -->
+          <div class="bg-[#181B22] rounded-2xl border border-[#262A35] overflow-hidden">
+            <button type="button" onclick="toggleTicketPreview()" class="w-full px-3.5 py-3 flex items-center justify-between text-xs font-bold text-[#94A3B8] hover:text-white transition">
+              <span class="flex items-center gap-2">
+                <i data-lucide="receipt" class="w-4 h-4 text-amber-400"></i>
+                <span>Vista previa del mensaje de pedido</span>
+              </span>
+              <i id="ticket-chevron" data-lucide="chevron-down" class="w-4 h-4 transition-transform"></i>
+            </button>
+            <div id="ticket-preview-drawer" class="hidden px-3.5 pb-3.5">
+              <pre id="live-ticket-text" class="bg-[#0F1115] border border-[#262A35] rounded-xl p-3 text-[11px] text-[#F8FAFC] whitespace-pre-wrap font-sans leading-relaxed"></pre>
+            </div>
+          </div>
+
+          <!-- Resumen Numérico -->
+          <div class="bg-[#181B22] p-3.5 rounded-2xl border border-[#262A35] space-y-2 text-sm">
+            <div class="flex justify-between text-[#94A3B8]">
+              <span>Subtotal</span>
+              <span id="summary-subtotal">$ 0</span>
+            </div>
+            <div class="flex justify-between text-[#94A3B8]">
+              <span>Costo de envío</span>
+              <span id="summary-shipping">$ 2.500</span>
+            </div>
+            <div class="border-t border-[#262A35] pt-2 flex justify-between items-center">
+              <span class="font-bold text-[#F8FAFC]">Total a pagar</span>
+              <span id="summary-total" class="text-lg font-extrabold text-amber-400">$ 0</span>
+            </div>
+          </div>
+
+        </div>
+
+        <!-- Footer del Modal: Botón WhatsApp + Botón Copiar Resumen -->
+        <div class="p-4 bg-[#181B22] border-t border-[#262A35] space-y-2">
+          <button onclick="sendWhatsAppOrder()" class="w-full py-3.5 px-4 rounded-2xl bg-[#25D366] hover:bg-[#20bd5a] active:scale-[0.98] transition text-black font-extrabold text-sm flex items-center justify-center gap-2 shadow-lg shadow-[#25D366]/20">
+            <i data-lucide="message-circle" class="w-5 h-5 fill-black/15"></i>
+            <span>Enviar pedido por WhatsApp</span>
+          </button>
+
+          <button onclick="copyOrderSummary()" class="w-full py-2.5 px-4 rounded-xl bg-[#222630] hover:bg-[#2a2f3c] active:scale-[0.98] transition text-[#F8FAFC] font-semibold text-xs flex items-center justify-center gap-1.5 border border-[#262A35]">
+            <i data-lucide="copy" class="w-3.5 h-3.5 text-amber-400"></i>
+            <span id="copy-summary-label">Copiar resumen</span>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- MODAL DE CONFIRMACIÓN AL ENVIAR -->
+    <div id="confirmation-modal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-sm animate-fade-in">
+      <div class="w-full max-w-[380px] bg-[#181B22] border border-[#262A35] rounded-3xl p-5 text-center shadow-2xl space-y-3">
+        <div class="w-12 h-12 rounded-2xl bg-[#25D366]/20 text-[#25D366] flex items-center justify-center mx-auto">
+          <i data-lucide="check-circle-2" class="w-7 h-7"></i>
+        </div>
+        <h4 class="font-display text-base font-extrabold text-[#F8FAFC]">¡Pedido generado con éxito!</h4>
+        <p class="text-xs text-[#94A3B8] leading-relaxed">
+          Se abrió WhatsApp con el detalle de tu compra en <strong class="text-white">Bebidas Nano</strong>. Solo presioná enviar en el chat para confirmar.
+        </p>
+        <button onclick="closeConfirmationModal()" class="w-full py-3 rounded-xl bg-amber-500 hover:bg-amber-600 text-black font-extrabold text-xs transition active:scale-95">
+          Volver a la tienda
+        </button>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- CONFIGURACIÓN Y CATÁLOGO EDITABLE DE BEBIDAS NANO -->
+  <script>
+    // =========================================================================
+    // 1. CONFIGURACIÓN GENERAL DEL LOCAL (Editá estos valores fácilmente)
+    // =========================================================================
+    const CONFIG = {
+      nombreLocal: "Bebidas Nano",
+      subtitulo: "Previas, combos y bebidas heladas",
+      // IMPORTANTE: Reemplazá este número por el WhatsApp real con código de país (549 + característica + número, sin espacios ni +)
+      whatsappTelefono: "5491100000000",
+      envioGratisDesde: 35000,
+      costoEnvio: 2500,
+      horarioAtencion: "Vie y Sáb 20:00 a 04:00 hs"
+    };
+
+    // =========================================================================
+    // 2. CATÁLOGO DE PRODUCTOS (Podés editar precios, nombres o agregar ítems)
+    // =========================================================================
+    const PRODUCTOS = [
+      // --- CATEGORÍA: COMBOS (11 productos) ---
+      {
+        id: "combo-skyy-speed",
+        nombre: "Skyy Saborizado + 2 Speed XL",
+        categoria: "Combos",
+        precio: 15000,
+        detalle: "1 Vodka Skyy Saborizado 750ml + 2 Latas Speed XL",
+        destacado: true,
+        iconoTipo: "combo-vodka"
+      },
+      {
+        id: "combo-skyy-cepita",
+        nombre: "Skyy Saborizado + 2 Cepita Naranja 1L",
+        categoria: "Combos",
+        precio: 17000,
+        detalle: "1 Vodka Skyy Saborizado 750ml + 2 Jugos Cepita Naranja 1L",
+        destacado: false,
+        iconoTipo: "combo-vodka"
+      },
+      {
+        id: "combo-skyy-sprite",
+        nombre: "Skyy Saborizado + Sprite 2.5L",
+        categoria: "Combos",
+        precio: 16500,
+        detalle: "1 Vodka Skyy Saborizado 750ml + 1 Gaseosa Sprite 2.5L",
+        destacado: false,
+        iconoTipo: "combo-vodka"
+      },
+      {
+        id: "combo-chandon-speed",
+        nombre: "Chandon + Speed XL",
+        categoria: "Combos",
+        precio: 23500,
+        detalle: "1 Espumante Chandon 750ml + 1 Lata Speed XL",
+        destacado: true,
+        iconoTipo: "combo-espumante"
+      },
+      {
+        id: "combo-fernet-coca",
+        nombre: "Fernet 750 + Coca 2.25L",
+        categoria: "Combos",
+        precio: 26000,
+        detalle: "1 Fernet Branca 750ml + 1 Coca-Cola 2.25L",
+        destacado: true,
+        iconoTipo: "combo-fernet"
+      },
+      {
+        id: "combo-absolut-speed",
+        nombre: "Absolut Saborizado + 3 Speed XL",
+        categoria: "Combos",
+        precio: 31500,
+        detalle: "1 Vodka Absolut Saborizado 750ml + 3 Latas Speed XL",
+        destacado: false,
+        iconoTipo: "combo-vodka"
+      },
+      {
+        id: "combo-federico-speed",
+        nombre: "Federico de Alvear (Extra Dulce) + Speed",
+        categoria: "Combos",
+        precio: 8000,
+        detalle: "1 Espumante Federico de Alvear Extra Dulce 750ml + 1 Speed",
+        destacado: false,
+        iconoTipo: "combo-espumante"
+      },
+      {
+        id: "combo-smirnoff-speed",
+        nombre: "Smirnoff + 2 Speed XL",
+        categoria: "Combos",
+        precio: 15500,
+        detalle: "1 Vodka Smirnoff 750ml + 2 Latas Speed XL",
+        destacado: false,
+        iconoTipo: "combo-vodka"
+      },
+      {
+        id: "combo-smirnoff-cepita",
+        nombre: "Smirnoff + 2 Cepita Naranja 1L",
+        categoria: "Combos",
+        precio: 17000,
+        detalle: "1 Vodka Smirnoff 750ml + 2 Jugos Cepita Naranja 1L",
+        destacado: false,
+        iconoTipo: "combo-vodka"
+      },
+      {
+        id: "combo-jw-speed",
+        nombre: "Jw Red Label + 4 Speed XL",
+        categoria: "Combos",
+        precio: 41000,
+        detalle: "1 Whisky Johnnie Walker Red Label 750ml + 4 Latas Speed XL",
+        destacado: true,
+        iconoTipo: "combo-whisky"
+      },
+      {
+        id: "combo-colon-frutos",
+        nombre: "Colon Frutos Rojos",
+        categoria: "Combos",
+        precio: 11000,
+        detalle: "Combo / Botella Colón Frutos Rojos",
+        destacado: false,
+        iconoTipo: "espumante"
+      },
+
+      // --- CATEGORÍA: INDIVIDUAL (10 productos) ---
+      {
+        id: "ind-speed-xl",
+        nombre: "Speed XL",
+        categoria: "Individual",
+        precio: 3500,
+        detalle: "Lata energizante Speed XL 473ml",
+        destacado: false,
+        iconoTipo: "sin-alcohol"
+      },
+      {
+        id: "ind-coca-225",
+        nombre: "Coca Cola 2.25",
+        categoria: "Individual",
+        precio: 7000,
+        detalle: "Botella Coca-Cola Sabor Original 2.25L",
+        destacado: false,
+        iconoTipo: "sin-alcohol"
+      },
+      {
+        id: "ind-sprite-225",
+        nombre: "Sprite 2.25",
+        categoria: "Individual",
+        precio: 5500,
+        detalle: "Botella Sprite Lima-Limón 2.25L",
+        destacado: false,
+        iconoTipo: "sin-alcohol"
+      },
+      {
+        id: "ind-skyy",
+        nombre: "Skyy",
+        categoria: "Individual",
+        precio: 11500,
+        detalle: "Botella Vodka Skyy 750ml",
+        destacado: false,
+        iconoTipo: "vodka"
+      },
+      {
+        id: "ind-smirnoff",
+        nombre: "Smirnoff",
+        categoria: "Individual",
+        precio: 10500,
+        detalle: "Botella Vodka Smirnoff 750ml",
+        destacado: false,
+        iconoTipo: "vodka"
+      },
+      {
+        id: "ind-cepita-1l",
+        nombre: "Cepita 1L",
+        categoria: "Individual",
+        precio: 4000,
+        detalle: "Jugo Cepita Del Valle Naranja 1L",
+        destacado: false,
+        iconoTipo: "sin-alcohol"
+      },
+      {
+        id: "ind-fernet-750",
+        nombre: "Fernet 750",
+        categoria: "Individual",
+        precio: 19500,
+        detalle: "Botella Fernet Branca 750ml",
+        destacado: false,
+        iconoTipo: "fernet"
+      },
+      {
+        id: "ind-absolut",
+        nombre: "Absolut",
+        categoria: "Individual",
+        precio: 25000,
+        detalle: "Botella Vodka Absolut 750ml",
+        destacado: false,
+        iconoTipo: "vodka"
+      },
+      {
+        id: "ind-chandon",
+        nombre: "Chandon",
+        categoria: "Individual",
+        precio: 21500,
+        detalle: "Botella Espumante Chandon 750ml",
+        destacado: false,
+        iconoTipo: "espumante"
+      },
+      {
+        id: "ind-federico",
+        nombre: "Federico de Alvear",
+        categoria: "Individual",
+        precio: 6000,
+        detalle: "Botella Espumante Federico de Alvear 750ml",
+        destacado: false,
+        iconoTipo: "espumante"
+      }
+    ];
+
+    // =========================================================================
+    // 3. LÓGICA INTERNA DE LA TIENDA Y CARRITO
+    // =========================================================================
+    const STORAGE_KEY = "bebidas_nano_cart";
+
+    let state = {
+      cart: {}, // { productId: quantity }
+      selectedCategory: "Todos",
+      searchQuery: "",
+      deliveryMethod: "delivery", // 'delivery' | 'pickup'
+      paymentMethod: "Efectivo",
+      ticketOpen: false
+    };
+
+    function formatARS(value) {
+      return "$ " + Math.round(value).toLocaleString("es-AR");
+    }
+
+    // Miniaturas SVG personalizadas con degradados elegantes
+    function getProductVisual(iconoTipo) {
+      const configs = {
+        "combo-vodka": {
+          bg: "from-sky-500/25 via-indigo-900/30 to-[#181B22]",
+          svg: `<svg viewBox="0 0 80 80" class="w-16 h-16 drop-shadow-[0_6px_12px_rgba(0,0,0,0.6)]">
+            <rect x="20" y="22" width="16" height="46" rx="4" fill="#0284C7" stroke="#7DD3FC" stroke-width="1.8"/>
+            <rect x="24" y="10" width="8" height="12" rx="2" fill="#E0F2FE"/>
+            <rect x="22" y="36" width="12" height="16" rx="1.5" fill="#F8FAFC" opacity="0.9"/>
+            <rect x="44" y="34" width="14" height="34" rx="3" fill="#1E293B" stroke="#F59E0B" stroke-width="1.8"/>
+            <rect x="44" y="45" width="14" height="12" fill="#F59E0B"/>
+            <circle cx="60" cy="22" r="9" fill="#F59E0B"/>
+            <text x="60" y="25" text-anchor="middle" font-size="8" font-weight="800" fill="#000">+2</text>
+          </svg>`
+        },
+        "combo-fernet": {
+          bg: "from-amber-600/25 via-red-900/30 to-[#181B22]",
+          svg: `<svg viewBox="0 0 80 80" class="w-16 h-16 drop-shadow-[0_6px_12px_rgba(0,0,0,0.6)]">
+            <rect x="18" y="22" width="16" height="46" rx="4" fill="#1C1917" stroke="#F59E0B" stroke-width="1.8"/>
+            <rect x="22" y="10" width="8" height="12" rx="2" fill="#F59E0B"/>
+            <rect x="20" y="36" width="12" height="16" rx="1.5" fill="#F59E0B" opacity="0.9"/>
+            <rect x="42" y="26" width="18" height="42" rx="6" fill="#7F1D1D" stroke="#FCA5A5" stroke-width="1.8"/>
+            <rect x="47" y="16" width="8" height="10" rx="2" fill="#EF4444"/>
+            <rect x="43" y="42" width="16" height="11" fill="#DC2626"/>
+          </svg>`
+        },
+        "combo-espumante": {
+          bg: "from-yellow-500/25 via-amber-900/30 to-[#181B22]",
+          svg: `<svg viewBox="0 0 80 80" class="w-16 h-16 drop-shadow-[0_6px_12px_rgba(0,0,0,0.6)]">
+            <path d="M23 12 H31 V24 L36 34 V66 C36 67.5 34.5 68 33 68 H21 C19.5 68 18 67.5 18 66 V34 L23 24 Z" fill="#14532D" stroke="#FDE047" stroke-width="1.8"/>
+            <rect x="23" y="10" width="8" height="6" rx="1.5" fill="#FACC15"/>
+            <rect x="20" y="42" width="14" height="14" rx="1.5" fill="#FEF9C3"/>
+            <rect x="44" y="34" width="14" height="34" rx="3" fill="#1E293B" stroke="#F59E0B" stroke-width="1.8"/>
+            <rect x="44" y="45" width="14" height="12" fill="#F59E0B"/>
+          </svg>`
+        },
+        "combo-whisky": {
+          bg: "from-red-600/25 via-amber-900/35 to-[#181B22]",
+          svg: `<svg viewBox="0 0 80 80" class="w-16 h-16 drop-shadow-[0_6px_12px_rgba(0,0,0,0.6)]">
+            <rect x="17" y="24" width="20" height="44" rx="3" fill="#92400E" stroke="#FBBF24" stroke-width="1.8"/>
+            <rect x="23" y="12" width="8" height="12" rx="1.5" fill="#EF4444"/>
+            <rect x="19" y="36" width="16" height="16" rx="1" transform="rotate(-12 27 44)" fill="#DC2626"/>
+            <rect x="44" y="34" width="14" height="34" rx="3" fill="#1E293B" stroke="#F59E0B" stroke-width="1.8"/>
+            <rect x="44" y="45" width="14" height="12" fill="#F59E0B"/>
+            <circle cx="60" cy="22" r="9" fill="#EF4444"/>
+            <text x="60" y="25" text-anchor="middle" font-size="8" font-weight="800" fill="#FFF">+4</text>
+          </svg>`
+        },
+        "vodka": {
+          bg: "from-sky-500/20 via-slate-800/40 to-[#181B22]",
+          svg: `<svg viewBox="0 0 80 80" class="w-16 h-16 drop-shadow-[0_6px_12px_rgba(0,0,0,0.6)]">
+            <rect x="28" y="24" width="24" height="44" rx="5" fill="#1E293B" stroke="#38BDF8" stroke-width="2"/>
+            <rect x="35" y="11" width="10" height="13" rx="2" fill="#BAE6FD"/>
+            <rect x="34" y="9" width="12" height="5" rx="1.5" fill="#0284C7"/>
+            <rect x="31" y="36" width="18" height="20" rx="2" fill="#F8FAFC"/>
+            <path d="M35 46 H45" stroke="#0284C7" stroke-width="3" stroke-linecap="round"/>
+          </svg>`
+        },
+        "fernet": {
+          bg: "from-amber-700/25 via-stone-900/45 to-[#181B22]",
+          svg: `<svg viewBox="0 0 80 80" class="w-16 h-16 drop-shadow-[0_6px_12px_rgba(0,0,0,0.6)]">
+            <path d="M35 12 H45 V25 L50 34 V65 C50 67.5 48 69 45.5 69 H34.5 C32 69 30 67.5 30 65 V34 L35 25 Z" fill="#1C1917" stroke="#F59E0B" stroke-width="2"/>
+            <rect x="35" y="10" width="10" height="5" rx="1.5" fill="#F59E0B"/>
+            <rect x="32" y="40" width="16" height="17" rx="2" fill="#F59E0B" fill-opacity="0.92"/>
+          </svg>`
+        },
+        "espumante": {
+          bg: "from-emerald-600/20 via-amber-900/30 to-[#181B22]",
+          svg: `<svg viewBox="0 0 80 80" class="w-16 h-16 drop-shadow-[0_6px_12px_rgba(0,0,0,0.6)]">
+            <path d="M35 12 H45 V24 L51 35 V65 C51 67.5 49 69 46.5 69 H33.5 C31 69 29 67.5 29 65 V35 L35 24 Z" fill="#14532D" stroke="#FDE047" stroke-width="2"/>
+            <rect x="35" y="10" width="10" height="6" rx="1.5" fill="#FACC15"/>
+            <rect x="32" y="41" width="16" height="16" rx="2" fill="#FEF08A"/>
+          </svg>`
+        },
+        "sin-alcohol": {
+          bg: "from-rose-500/20 via-orange-900/25 to-[#181B22]",
+          svg: `<svg viewBox="0 0 80 80" class="w-16 h-16 drop-shadow-[0_6px_12px_rgba(0,0,0,0.6)]">
+            <path d="M34 12 H46 V20 L52 30 V64 C52 67 49.5 69 46.5 69 H33.5 C30.5 69 28 67 28 64 V30 L34 20 Z" fill="#18181B" stroke="#FB7185" stroke-width="2"/>
+            <rect x="34" y="10" width="12" height="5" rx="1.5" fill="#F43F5E"/>
+            <rect x="28" y="38" width="24" height="14" fill="#E11D48"/>
+            <path d="M31 45 Q40 41 49 45" stroke="#FFF" stroke-width="2" fill="none"/>
+          </svg>`
+        }
+      };
+      return configs[iconoTipo] || configs["vodka"];
+    }
+
+    // Persistencia en localStorage (bebidas_nano_cart)
+    function loadCart() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (parsed && typeof parsed === "object") {
+            state.cart = parsed;
+          }
+        }
+      } catch (err) {
+        console.warn("Error leyendo localStorage:", err);
+      }
+    }
+
+    function saveCart() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state.cart));
+      } catch (err) {
+        console.warn("Error guardando localStorage:", err);
+      }
+    }
+
+    function showToast(text) {
+      const container = document.getElementById("toast-container");
+      const toast = document.createElement("div");
+      toast.className = "bg-[#1F232C] border border-amber-500/40 text-[#F8FAFC] text-xs font-semibold px-3.5 py-2.5 rounded-full shadow-xl flex items-center gap-2 animate-fade-in";
+      toast.innerHTML = `<span class="w-2 h-2 rounded-full bg-amber-400"></span><span>${text}</span>`;
+      container.appendChild(toast);
+
+      setTimeout(() => {
+        toast.style.opacity = "0";
+        toast.style.transition = "opacity 0.25s ease";
+        setTimeout(() => toast.remove(), 250);
+      }, 1700);
+    }
+
+    // Renderizar pestañas de categorías con contadores dinámicos
+    function renderCategoryTabs() {
+      const totalCount = PRODUCTOS.length;
+      const combosCount = PRODUCTOS.filter(p => p.categoria === "Combos").length;
+      const indCount = PRODUCTOS.filter(p => p.categoria === "Individual").length;
+
+      const tabs = [
+        { key: "Todos", label: `Todos (${totalCount})` },
+        { key: "Combos", label: `Combos (${combosCount})` },
+        { key: "Individual", label: `Individual (${indCount})` }
+      ];
+
+      const nav = document.getElementById("categories-nav");
+      nav.innerHTML = tabs.map(tab => {
+        const active = state.selectedCategory === tab.key;
+        return `
+          <button
+            onclick="selectCategory('${tab.key}')"
+            class="py-2 px-2 rounded-xl text-xs font-bold transition active:scale-95 text-center ${
+              active
+                ? "bg-amber-500 text-black shadow-md shadow-amber-500/20"
+                : "bg-[#181B22] text-[#94A3B8] border border-[#262A35] hover:text-white"
+            }"
+          >
+            ${tab.label}
+          </button>
+        `;
+      }).join("");
+    }
+
+    function selectCategory(cat) {
+      state.selectedCategory = cat;
+      renderCategoryTabs();
+      renderProducts();
+    }
+
+    function handleSearch(val) {
+      state.searchQuery = val.trim().toLowerCase();
+      const clearBtn = document.getElementById("clear-search-btn");
+      if (state.searchQuery.length > 0) {
+        clearBtn.classList.remove("hidden");
+      } else {
+        clearBtn.classList.add("hidden");
+      }
+      renderProducts();
+    }
+
+    function clearSearch() {
+      const input = document.getElementById("search-input");
+      input.value = "";
+      handleSearch("");
+      input.focus();
+    }
+
+    function resetFilters() {
+      state.selectedCategory = "Todos";
+      clearSearch();
+      renderCategoryTabs();
+      renderProducts();
+    }
+
+    // Renderizar tarjetas de producto
+    function renderProducts() {
+      const grid = document.getElementById("products-grid");
+      const emptyState = document.getElementById("empty-state");
+      const titleEl = document.getElementById("section-title");
+      const countEl = document.getElementById("products-count");
+
+      const filtered = PRODUCTOS.filter(p => {
+        const matchCat = state.selectedCategory === "Todos" || p.categoria === state.selectedCategory;
+        const matchText =
+          p.nombre.toLowerCase().includes(state.searchQuery) ||
+          p.detalle.toLowerCase().includes(state.searchQuery) ||
+          p.categoria.toLowerCase().includes(state.searchQuery);
+        return matchCat && matchText;
+      });
+
+      titleEl.textContent = state.searchQuery
+        ? `Resultados para "${state.searchQuery}"`
+        : state.selectedCategory === "Todos"
+        ? "Catálogo completo"
+        : state.selectedCategory;
+
+      countEl.textContent = `${filtered.length} ${filtered.length === 1 ? "producto" : "productos"}`;
+
+      if (filtered.length === 0) {
+        grid.innerHTML = "";
+        emptyState.classList.remove("hidden");
+        return;
+      }
+
+      emptyState.classList.add("hidden");
+
+      grid.innerHTML = filtered.map(prod => {
+        const qty = state.cart[prod.id] || 0;
+        const visual = getProductVisual(prod.iconoTipo);
+
+        // Badges TOP / COMBO
+        let badgesHtml = "";
+        if (prod.destacado) {
+          badgesHtml += `<span class="text-[9px] font-extrabold px-2 py-0.5 rounded-md bg-amber-500 text-black tracking-wide">TOP</span>`;
+        } else if (prod.categoria === "Combos") {
+          badgesHtml += `<span class="text-[9px] font-extrabold px-2 py-0.5 rounded-md bg-amber-500/20 text-amber-400 border border-amber-500/30 tracking-wide">COMBO</span>`;
+        }
+
+        const actionBtn = qty === 0
+          ? `<button
+              onclick="addToCart('${prod.id}')"
+              class="w-full py-2.5 px-3 rounded-xl bg-[#222631] hover:bg-amber-500 hover:text-black active:scale-95 text-amber-400 border border-amber-500/30 font-bold text-xs flex items-center justify-center gap-1 transition-all"
+            >
+              <i data-lucide="plus" class="w-4 h-4 stroke-[2.5]"></i>
+              <span>Agregar</span>
+            </button>`
+          : `<div class="w-full h-[38px] rounded-xl bg-amber-500 text-black flex items-center justify-between px-1.5 shadow-md shadow-amber-500/20 animate-fade-in">
+              <button
+                onclick="updateQuantity('${prod.id}', -1)"
+                aria-label="Restar unidad"
+                class="w-8 h-7 rounded-lg bg-black/15 hover:bg-black/25 active:scale-90 flex items-center justify-center font-extrabold transition"
+              >
+                <i data-lucide="minus" class="w-3.5 h-3.5 stroke-[3]"></i>
+              </button>
+              <span class="text-sm font-extrabold select-none">${qty}</span>
+              <button
+                onclick="updateQuantity('${prod.id}', 1)"
+                aria-label="Sumar unidad"
+                class="w-8 h-7 rounded-lg bg-black/15 hover:bg-black/25 active:scale-90 flex items-center justify-center font-extrabold transition"
+              >
+                <i data-lucide="plus" class="w-3.5 h-3.5 stroke-[3]"></i>
+              </button>
+            </div>`;
+
+        return `
+          <article class="bg-[#181B22] border ${qty > 0 ? "border-amber-500/60" : "border-[#262A35]"} rounded-2xl p-3 flex flex-col justify-between transition-all">
+            <div>
+              <div class="relative h-24 rounded-xl bg-gradient-to-br ${visual.bg} border border-white/5 flex items-center justify-center mb-2.5 overflow-hidden">
+                <div class="absolute top-2 left-2 flex gap-1">${badgesHtml}</div>
+                ${visual.svg}
+              </div>
+
+              <h3 class="text-xs font-bold text-[#F8FAFC] leading-snug line-clamp-2 min-h-[2.2rem]">${prod.nombre}</h3>
+              <p class="text-[11px] text-[#94A3B8] mt-1 line-clamp-2 leading-tight">${prod.detalle}</p>
+            </div>
+
+            <div class="mt-3 pt-2 border-t border-[#262A35]/80">
+              <div class="mb-2">
+                <span class="text-base font-extrabold text-[#F8FAFC] tracking-tight">${formatARS(prod.precio)}</span>
+              </div>
+              ${actionBtn}
+            </div>
+          </article>
+        `;
+      }).join("");
+
+      lucide.createIcons();
+    }
+
+    function addToCart(id) {
+      const prod = PRODUCTOS.find(p => p.id === id);
+      if (!prod) return;
+      state.cart[id] = (state.cart[id] || 0) + 1;
+      saveCart();
+      renderProducts();
+      updateCartUI(true);
+      showToast(`Agregaste ${prod.nombre}`);
+    }
+
+    function updateQuantity(id, delta) {
+      const next = (state.cart[id] || 0) + delta;
+      if (next <= 0) {
+        delete state.cart[id];
+      } else {
+        state.cart[id] = next;
+      }
+      saveCart();
+      renderProducts();
+      updateCartUI(true);
+
+      if (getTotals().totalItems === 0 && !document.getElementById("cart-modal").classList.contains("hidden")) {
+        closeCartModal();
+      }
+    }
+
+    function getTotals() {
+      let totalItems = 0;
+      let subtotal = 0;
+
+      for (const [id, qty] of Object.entries(state.cart)) {
+        const p = PRODUCTOS.find(item => item.id === id);
+        if (p && qty > 0) {
+          totalItems += qty;
+          subtotal += p.precio * qty;
+        }
+      }
+
+      const qualifiesFree = subtotal >= CONFIG.envioGratisDesde;
+      const shippingCost = state.deliveryMethod === "pickup" || qualifiesFree ? 0 : CONFIG.costoEnvio;
+      const total = subtotal + shippingCost;
+
+      return { totalItems, subtotal, qualifiesFree, shippingCost, total };
+    }
+
+    function updateCartUI(animateBadge = false) {
+      const { totalItems, subtotal, qualifiesFree, shippingCost, total } = getTotals();
+
+      const headerBadge = document.getElementById("header-badge");
+      if (totalItems > 0) {
+        headerBadge.textContent = totalItems;
+        headerBadge.classList.remove("hidden");
+        if (animateBadge) {
+          headerBadge.classList.remove("animate-pop");
+          void headerBadge.offsetWidth;
+          headerBadge.classList.add("animate-pop");
+        }
+      } else {
+        headerBadge.classList.add("hidden");
+      }
+
+      const stickyBar = document.getElementById("sticky-cart-bar");
+      if (totalItems > 0) {
+        document.getElementById("bar-item-count").textContent = totalItems;
+        document.getElementById("bar-total-price").textContent = formatARS(subtotal);
+        stickyBar.classList.remove("hidden");
+      } else {
+        stickyBar.classList.add("hidden");
+      }
+
+      renderCartDrawer(subtotal, qualifiesFree, shippingCost, total);
+      updateLiveTicketPreview();
+    }
+
+    function renderCartDrawer(subtotal, qualifiesFree, shippingCost, total) {
+      const listEl = document.getElementById("cart-items-list");
+      const entries = Object.entries(state.cart).filter(([, qty]) => qty > 0);
+
+      if (entries.length === 0) {
+        listEl.innerHTML = `<p class="text-center text-xs text-[#94A3B8] py-6">No hay productos en tu carrito.</p>`;
+      } else {
+        listEl.innerHTML = entries.map(([id, qty]) => {
+          const p = PRODUCTOS.find(item => item.id === id);
+          if (!p) return "";
+          return `
+            <div class="flex items-center justify-between gap-3 bg-[#181B22] p-3 rounded-2xl border border-[#262A35]">
+              <div class="flex-1 min-w-0">
+                <p class="text-xs font-bold text-[#F8FAFC] truncate">${p.nombre}</p>
+                <p class="text-[11px] text-[#94A3B8] truncate">${p.detalle}</p>
+                <p class="text-xs font-extrabold text-amber-400 mt-1">${formatARS(p.precio * qty)}</p>
+              </div>
+
+              <div class="flex items-center gap-1.5 bg-[#0F1115] p-1 rounded-xl border border-[#262A35] shrink-0">
+                <button onclick="updateQuantity('${p.id}', -1)" aria-label="Disminuir" class="w-8 h-8 rounded-lg bg-[#181B22] hover:bg-red-500/20 text-gray-200 flex items-center justify-center active:scale-90 transition">
+                  <i data-lucide="${qty === 1 ? "trash-2" : "minus"}" class="w-3.5 h-3.5 ${qty === 1 ? "text-red-400" : ""}"></i>
+                </button>
+                <span class="w-6 text-center text-xs font-extrabold text-[#F8FAFC]">${qty}</span>
+                <button onclick="updateQuantity('${p.id}', 1)" aria-label="Aumentar" class="w-8 h-8 rounded-lg bg-amber-500 text-black flex items-center justify-center active:scale-90 transition">
+                  <i data-lucide="plus" class="w-3.5 h-3.5 stroke-[2.5]"></i>
+                </button>
+              </div>
+            </div>
+          `;
+        }).join("");
+      }
+
+      // Barra de progreso envío gratis
+      const progressBox = document.getElementById("free-shipping-box");
+      const progressText = document.getElementById("shipping-progress-text");
+      const progressPct = document.getElementById("shipping-progress-pct");
+      const progressBar = document.getElementById("shipping-progress-bar");
+      const deliveryBadgeCost = document.getElementById("delivery-badge-cost");
+
+      if (state.deliveryMethod === "pickup") {
+        progressBox.classList.add("hidden");
+      } else {
+        progressBox.classList.remove("hidden");
+        const pct = Math.min(100, Math.round((subtotal / CONFIG.envioGratisDesde) * 100));
+        progressBar.style.width = `${pct}%`;
+        progressPct.textContent = `${pct}%`;
+
+        if (qualifiesFree) {
+          progressText.innerHTML = `<span class="text-emerald-400">¡Genial! Tenés ENVÍO GRATIS 🎉</span>`;
+          deliveryBadgeCost.textContent = "GRATIS";
+          deliveryBadgeCost.className = "text-[11px] font-bold text-emerald-400";
+        } else {
+          const remaining = CONFIG.envioGratisDesde - subtotal;
+          progressText.textContent = `Te faltan ${formatARS(remaining)} para envío gratis`;
+          deliveryBadgeCost.textContent = formatARS(CONFIG.costoEnvio);
+          deliveryBadgeCost.className = "text-[11px] font-bold text-amber-400";
+        }
+      }
+
+      document.getElementById("summary-subtotal").textContent = formatARS(subtotal);
+      document.getElementById("summary-shipping").innerHTML =
+        shippingCost === 0
+          ? `<span class="text-emerald-400 font-bold">GRATIS</span>`
+          : formatARS(shippingCost);
+      document.getElementById("summary-total").textContent = formatARS(total);
+
+      lucide.createIcons();
+    }
+
+    function openCartModal() {
+      if (getTotals().totalItems === 0) {
+        showToast("Agregá algún combo o bebida primero");
+        return;
+      }
+      cancelClearCart();
+      document.getElementById("form-error-msg").classList.add("hidden");
+      document.getElementById("cart-modal").classList.remove("hidden");
+      updateCartUI(false);
+    }
+
+    function closeCartModal() {
+      document.getElementById("cart-modal").classList.add("hidden");
+    }
+
+    function askClearCart() {
+      document.getElementById("confirm-clear-box").classList.remove("hidden");
+    }
+    function cancelClearCart() {
+      document.getElementById("confirm-clear-box").classList.add("hidden");
+    }
+    function confirmClearCart() {
+      state.cart = {};
+      saveCart();
+      renderProducts();
+      updateCartUI(false);
+      closeCartModal();
+      showToast("Carrito vaciado");
+    }
+
+    function setDeliveryMethod(method) {
+      state.deliveryMethod = method;
+      const btnDelivery = document.getElementById("btn-delivery");
+      const btnPickup = document.getElementById("btn-pickup");
+      const addressGroup = document.getElementById("address-fields-group");
+
+      if (method === "delivery") {
+        btnDelivery.className = "p-3 rounded-2xl border text-left transition flex flex-col justify-between bg-amber-500/10 border-amber-500 text-[#F8FAFC]";
+        btnPickup.className = "p-3 rounded-2xl border text-left transition flex flex-col justify-between bg-[#181B22] border-[#262A35] text-[#94A3B8]";
+        addressGroup.classList.remove("hidden");
+      } else {
+        btnPickup.className = "p-3 rounded-2xl border text-left transition flex flex-col justify-between bg-amber-500/10 border-amber-500 text-[#F8FAFC]";
+        btnDelivery.className = "p-3 rounded-2xl border text-left transition flex flex-col justify-between bg-[#181B22] border-[#262A35] text-[#94A3B8]";
+        addressGroup.classList.add("hidden");
+      }
+      updateCartUI(false);
+    }
+
+    function setPaymentMethod(method) {
+      state.paymentMethod = method;
+      const map = {
+        "Efectivo": document.getElementById("pay-efectivo"),
+        "Transferencia": document.getElementById("pay-transferencia"),
+        "Mercado Pago": document.getElementById("pay-mp")
+      };
+
+      Object.entries(map).forEach(([key, el]) => {
+        if (key === method) {
+          el.className = "py-2.5 px-2 rounded-xl border border-amber-500 bg-amber-500/10 text-[11px] font-bold text-amber-400 flex flex-col items-center justify-center gap-1 transition";
+        } else {
+          el.className = "py-2.5 px-2 rounded-xl border border-[#262A35] bg-[#0F1115] text-[11px] font-semibold text-[#94A3B8] flex flex-col items-center justify-center gap-1 transition";
+        }
+      });
+
+      updateLiveTicketPreview();
+    }
+
+    function toggleTicketPreview() {
+      state.ticketOpen = !state.ticketOpen;
+      const drawer = document.getElementById("ticket-preview-drawer");
+      const chevron = document.getElementById("ticket-chevron");
+      if (state.ticketOpen) {
+        drawer.classList.remove("hidden");
+        chevron.style.transform = "rotate(180deg)";
+      } else {
+        drawer.classList.add("hidden");
+        chevron.style.transform = "rotate(0deg)";
+      }
+    }
+
+    // Construir mensaje de pedido formateado
+    function buildOrderMessage() {
+      const name = document.getElementById("input-name").value.trim() || "(A completar)";
+      const address = document.getElementById("input-address").value.trim() || "(A completar)";
+      const notes = document.getElementById("input-notes").value.trim();
+
+      const { subtotal, shippingCost, total } = getTotals();
+
+      const itemsText = Object.entries(state.cart)
+        .filter(([, qty]) => qty > 0)
+        .map(([id, qty]) => {
+          const p = PRODUCTOS.find(item => item.id === id);
+          return `• ${qty}x ${p.nombre} — ${formatARS(p.precio * qty)}`;
+        })
+        .join("\n");
+
+      const deliveryLine =
+        state.deliveryMethod === "delivery"
+          ? `🛵 *Entrega:* Envío a domicilio\n📍 *Dirección:* ${address}`
+          : `📍 *Entrega:* Retiro en punto de entrega`;
+
+      const shippingText = shippingCost === 0 ? "GRATIS" : formatARS(shippingCost);
+
+      return [
+        `🧊 *NUEVO PEDIDO - ${CONFIG.nombreLocal.toUpperCase()}*`,
+        `────────────────────`,
+        `👤 *Cliente:* ${name}`,
+        deliveryLine,
+        `💳 *Pago:* ${state.paymentMethod}`,
+        notes ? `📝 *Notas:* ${notes}` : null,
+        `────────────────────`,
+        `🛒 *Detalle:*`,
+        itemsText,
+        `────────────────────`,
+        `Subtotal: ${formatARS(subtotal)}`,
+        `Envío: ${shippingText}`,
+        `💰 *TOTAL: ${formatARS(total)}*`
+      ]
+        .filter(Boolean)
+        .join("\n");
+    }
+
+    function updateLiveTicketPreview() {
+      const el = document.getElementById("live-ticket-text");
+      if (el) {
+        el.textContent = buildOrderMessage();
+      }
+    }
+
+    function validateCheckoutForm() {
+      const name = document.getElementById("input-name").value.trim();
+      const address = document.getElementById("input-address").value.trim();
+      const errorEl = document.getElementById("form-error-msg");
+
+      if (!name) {
+        errorEl.textContent = "Por favor, ingresá tu nombre para armar el pedido.";
+        errorEl.classList.remove("hidden");
+        document.getElementById("input-name").focus();
+        return false;
+      }
+
+      if (state.deliveryMethod === "delivery" && !address) {
+        errorEl.textContent = "Por favor, ingresá tu dirección o barrio para el envío.";
+        errorEl.classList.remove("hidden");
+        document.getElementById("input-address").focus();
+        return false;
+      }
+
+      errorEl.classList.add("hidden");
+      return true;
+    }
+
+    function sendWhatsAppOrder() {
+      if (!validateCheckoutForm()) return;
+
+      const message = buildOrderMessage();
+      const url = `https://wa.me/${CONFIG.whatsappTelefono}?text=${encodeURIComponent(message)}`;
+      window.open(url, "_blank", "noopener,noreferrer");
+
+      closeCartModal();
+      document.getElementById("confirmation-modal").classList.remove("hidden");
+      lucide.createIcons();
+    }
+
+    function copyOrderSummary() {
+      const text = buildOrderMessage();
+      const textarea = document.createElement("textarea");
+      textarea.value = text;
+      textarea.style.position = "fixed";
+      textarea.style.opacity = "0";
+      document.body.appendChild(textarea);
+      textarea.select();
+
+      try {
+        document.execCommand("copy");
+        const label = document.getElementById("copy-summary-label");
+        label.textContent = "¡Copiado!";
+        showToast("¡Resumen copiado al portapapeles!");
+        setTimeout(() => {
+          label.textContent = "Copiar resumen";
+        }, 2000);
+      } catch (err) {
+        showToast("No se pudo copiar el texto");
+      }
+
+      document.body.removeChild(textarea);
+    }
+
+    function closeConfirmationModal() {
+      document.getElementById("confirmation-modal").classList.add("hidden");
+    }
+
+    // Aplicar configuración inicial al DOM
+    function applyConfigToDOM() {
+      document.title = `${CONFIG.nombreLocal} | ${CONFIG.subtitulo}`;
+      document.getElementById("header-store-name").textContent = CONFIG.nombreLocal;
+      document.getElementById("header-subtitle").textContent = CONFIG.subtitulo;
+      document.getElementById("header-schedule").textContent = CONFIG.horarioAtencion;
+      document.getElementById("banner-free-shipping").textContent = `Envío GRATIS desde ${formatARS(CONFIG.envioGratisDesde)}`;
+    }
+
+    window.addEventListener("DOMContentLoaded", () => {
+      applyConfigToDOM();
+      loadCart();
+      renderCategoryTabs();
+      renderProducts();
+      updateCartUI(false);
+      lucide.createIcons();
+    });
+  </script>
+</body>
+</html>
